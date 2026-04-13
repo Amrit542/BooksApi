@@ -7,11 +7,7 @@ namespace BupaBooks.Application
         public static IServiceCollection AddApplication(this IServiceCollection services)
         {
             // Register application services here
-            return services;
-        }
-        public static IServiceCollection AddApp(this IServiceCollection services)
-        {
-            // Register application services here
+            services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly));
             return services;
         }
     }
