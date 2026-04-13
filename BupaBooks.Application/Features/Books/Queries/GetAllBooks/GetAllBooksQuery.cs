@@ -1,10 +1,8 @@
-﻿
-
-using MediatR;
+﻿using MediatR;
 
 namespace BupaBooks.Application.Features.Books.Queries.GetAllBooks
 {
-    public class GetAllBooksQuery : IRequest<List<PagedBooksResponse>>
+    public class GetAllBooksQuery : IRequest<PagedBooksResponse>
     {
     }
 }

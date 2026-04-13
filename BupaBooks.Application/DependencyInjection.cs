@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using BupaBooks.Application.Abstractions;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace BupaBooks.Application
 {
@@ -6,7 +7,7 @@ namespace BupaBooks.Application
     {
         public static IServiceCollection AddApplication(this IServiceCollection services)
         {
-            // Register application services here
+            // Register application services here 
             services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly));
             return services;
         }
