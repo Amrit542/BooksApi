@@ -1,0 +1,6 @@
+@BupaBooksApi_HostAddress = http://localhost:5162
+
+GET {{BupaBooksApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
