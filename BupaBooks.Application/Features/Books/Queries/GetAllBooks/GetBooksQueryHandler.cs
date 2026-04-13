@@ -1,32 +1,39 @@
 ﻿
+using BupaBooks.Application.Abstractions;
+using BupaBooks.Application.ViewModels;
 using MediatR;
 
 namespace BupaBooks.Application.Features.Books.Queries.GetAllBooks
 {
-    public class GetBooksQueryHandler : IRequestHandler<GetAllBooksQuery, List<PagedBooksResponse>>
+    public class GetBooksQueryHandler : IRequestHandler<GetAllBooksQuery, PagedBooksResponse>
     {
+        private readonly IBookReaderClient _bookReaderClient;
 
-        public async Task<List<PagedBooksResponse>> Handle(GetAllBooksQuery request, CancellationToken cancellationToken)
+        public GetBooksQueryHandler(IBookReaderClient bookReaderClient)
         {
+            _bookReaderClient = bookReaderClient;
+        }
 
-            //TODO: Implement the logic to retrieve books from the data source and map them to the PagedBooksResponse
-            var books = new List<PagedBooksResponse>
+        public async Task<PagedBooksResponse> Handle(GetAllBooksQuery request, CancellationToken cancellationToken)
+        {
+            // TODO:Try to return yielded data from the book reader client, if it fails, return an empty list
+            var bookOwners = await _bookReaderClient.GetAllAsync(cancellationToken);
+
+            if (bookOwners == null || bookOwners.Any() == false)
             {
-                new PagedBooksResponse
-                {
-                    Count = 1,
-                    Page = 1,
-                    Size = 10,
-                    Books = new List<BooksDto>
-                    {
-                        new BooksDto
-                        {
+                //TODO: Create an empty list of PagedBooksResponse and return it
+            }
 
-                        }
-                    }
-                }
-            };
-            return await Task.FromResult(books);
+            var bookOwnersVM = bookOwners.ConvertAll(bo => BookViewModelMapper.ToOwnerVM(bo));
+            //TODO: IMplement pagination logic here, for now, we will return all the books in one page
+            var pagedBooksResponses = new PagedBooksResponse()
+            {
+                Page = 0,
+                Count = bookOwners.Count,
+                BookOwners = bookOwnersVM,
+
+            };  
+            return pagedBooksResponses; 
         }
     }
 }

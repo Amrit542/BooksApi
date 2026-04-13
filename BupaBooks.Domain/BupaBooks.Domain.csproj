@@ -7,7 +7,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Books\Entities\" />
+    <Compile Remove="Books\**" />
+    <EmbeddedResource Remove="Books\**" />
+    <None Remove="Books\**" />
   </ItemGroup>
 
 </Project>
