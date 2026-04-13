@@ -1,4 +1,9 @@
 <Solution>
+  <Folder Name="/test/">
+    <Project Path="BupaBooks.Application.UnitTests/BupaBooks.Application.UnitTests.csproj" Id="a9535e05-c241-464a-a2cb-02b371c29110" />
+    <Project Path="BupaBooks.Domain.UnitTests/BupaBooks.Domain.UnitTests.csproj" Id="e26cd669-7521-4739-abcf-a90bf5c7307d" />
+    <Project Path="BupaBooksApi.IntegrationTests/BupaBooksApi.IntegrationTests.csproj" Id="38435e85-263a-4342-8ff0-8df23bcac050" />
+  </Folder>
   <Project Path="BupaBooks.Application/BupaBooks.Application.csproj" Id="98e6bc3b-9090-445c-a413-20f9d6912007" />
   <Project Path="BupaBooks.Domain/BupaBooks.Domain.csproj" Id="83c5d49e-60a7-4a52-aa74-ef31ed9e74a4" />
   <Project Path="BupaBooks.Infrastructure/BupaBooks.Infrastructure.csproj" Id="bfc8e097-daca-464e-b7ed-7e3422ca04de" />
