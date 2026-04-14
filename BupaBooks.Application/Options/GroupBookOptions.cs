@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace BupaBooks.Application.Options
+﻿namespace BupaBooks.Application.Options
 {
     public class GroupBookOptions
     {
