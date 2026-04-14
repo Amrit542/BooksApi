@@ -4,6 +4,7 @@ using System.Text;
 
 namespace BupaBooks.Application.Responses
 {
+    //TODO : Make BaseResponse generic
     public class BaseResponse
     {
         public BaseResponse()
@@ -22,7 +23,10 @@ namespace BupaBooks.Application.Responses
             Message = message;
         }
 
+        //TODO: Consider having an Enum instead
         public bool IsSuccess { get; set; }
+
+        public bool IsPartial { get; set; }
 
         public string Message { get; set; }
 
