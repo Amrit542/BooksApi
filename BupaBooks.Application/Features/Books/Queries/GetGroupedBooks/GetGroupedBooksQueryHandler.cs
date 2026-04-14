@@ -1,6 +1,13 @@
 ﻿using BupaBooks.Application.Abstractions;
 using BupaBooks.Application.Services;
+using BupaBooks.Application.ViewModels;
 using MediatR;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace BupaBooks.Application.Features.Books.Queries.GetGroupedBooks
 {
