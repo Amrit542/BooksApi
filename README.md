@@ -25,6 +25,4 @@ Unit Tests
 
 Logging: Structured logs with correlation IDs.
 
-Dependency Injection: For API client, config, and time provider.
-
-Security Hardening: HTTPS enforcement, safe error messages, no PII leakage.
+Security Hardening: HTTPS enforcement 
