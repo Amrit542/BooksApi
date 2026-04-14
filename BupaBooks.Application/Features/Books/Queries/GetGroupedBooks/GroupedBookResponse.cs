@@ -1,7 +1,4 @@
-﻿using BupaBooks.Application.Responses;
-using BupaBooks.Application.ViewModels;
-
-namespace BupaBooks.Application.Features.Books.Queries.GetGroupedBooks
+﻿namespace BupaBooks.Application.Features.Books.Queries.GetGroupedBooks
 {
     public class GroupedBookResponse : BaseResponse
     {

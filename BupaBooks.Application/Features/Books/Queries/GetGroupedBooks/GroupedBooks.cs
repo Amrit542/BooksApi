@@ -1,9 +1,4 @@
-﻿using BupaBooks.Domain.Entities.Books;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace BupaBooks.Application.Features.Books.Queries.GetGroupedBooks
+﻿namespace BupaBooks.Application.Features.Books.Queries.GetGroupedBooks
 {
     public class GroupedBooks
     {

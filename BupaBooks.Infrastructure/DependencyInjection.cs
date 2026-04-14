@@ -16,12 +16,13 @@ namespace BupaBooks.Infrastructure
            .BindConfiguration(BooksApiOptions.SectionName);
 
             // Register Infrastructure services here
-            services.AddHttpClient<IBookReaderClient, BookReaderClient>((sp,client) =>
+            services.AddHttpClient<IBookReaderClient, BookReaderClient>((sp, client) =>
             {
                 var options = sp.GetRequiredService<IOptions<BooksApiOptions>>().Value;
                 client.BaseAddress = options.BaseUrl;
                 client.Timeout = TimeSpan.FromSeconds(Math.Clamp(options.TimeoutInSeconds, 1, 300));
-            });
+            })
+                .AddStandardResilienceHandler();
 
             return services;
         }

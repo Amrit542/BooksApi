@@ -4,12 +4,7 @@ using BupaBooks.Domain.Entities.Books;
 using Microsoft.Extensions.Options; 
 
 namespace BupaBooks.Application.Services
-{
-    //TODO: move to Abstractions
-    public interface IBookGroupingService
-    {
-       GroupedBooks BuildGroupedBooks(List<BookOwner> bookOwners, bool hardCoverOnly);
-    }
+{ 
     public class BookGroupingService : IBookGroupingService
     {
         private readonly GroupBookOptions _groupOptions;
