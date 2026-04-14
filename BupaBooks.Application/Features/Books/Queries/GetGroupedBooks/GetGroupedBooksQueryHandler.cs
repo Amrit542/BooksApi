@@ -1,10 +1,6 @@
 ﻿using BupaBooks.Application.Abstractions;
 using BupaBooks.Application.Services;
-using BupaBooks.Application.ViewModels;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace BupaBooks.Application.Features.Books.Queries.GetGroupedBooks
 {
@@ -29,20 +25,33 @@ namespace BupaBooks.Application.Features.Books.Queries.GetGroupedBooks
             }
             var groupedBooks = _bookGroupingService.BuildGroupedBooks(bookOwners, request.HardCoverOnly);
 
+            var groupByCategory = groupedBooks.Groups.ToDictionary(
+                    g => g.Key,
+                    g => g.Value
+                          .Select(d => string.IsNullOrEmpty(d?.Book?.Name) ? string.Empty : d.Book.Name)
+                          .OrderBy(name => name)
+                          .ToList()
+                );
+
+
+            //var getbooks = GetBooksSorted(groupByCategory);
+
             return new GroupedBookResponse()
             {
                 GroupedBy = groupedBooks.GroupedBy,
                 DistinctGroups = groupedBooks.Groups.Keys.ToList(),
-                GroupedBooks = groupedBooks.Groups.ToDictionary(g => g.Key, g => g.Value.ConvertAll(d=> BookViewModelMapper.ToBookVM(d))),
+                GroupedBooks = groupByCategory
             };
         }
+
+         
 
         private static GroupedBookResponse getEmptyResponse(GetGroupedBooksQuery request)
         {
             return new GroupedBookResponse()
             {
                DistinctGroups = Array.Empty<string>(),
-               GroupedBooks = new Dictionary<string, List<BookVM>>(),
+               GroupedBooks = new Dictionary<string, List<string>>(),
                //GroupedBookWithOwners = new Dictionary<string, IReadOnlyList<BookOwnerVM>>(),
             };
         }

@@ -9,7 +9,7 @@ namespace BupaBooks.Application.Features.Books.Queries.GetGroupedBooks
 
         public IReadOnlyList<string> DistinctGroups { get; set; }
 
-        public Dictionary<string, List<BookVM>> GroupedBooks { get; set; }
+        public Dictionary<string, List<string>> GroupedBooks { get; set; }
 
         //public Dictionary<string, IReadOnlyList<BookOwnerVM>> GroupedBookWithOwners { get; set; }
 
