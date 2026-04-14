@@ -2,7 +2,5 @@
 
 namespace BupaBooks.Application.Features.Books.Queries.GetAllBooks
 {
-    public class GetAllBooksQuery : IRequest<PagedBooksResponse>
-    {
-    }
+    public class GetAllBooksQuery : IRequest<PagedBooksResponse>;
 }
